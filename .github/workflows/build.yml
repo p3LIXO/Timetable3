@@ -8,7 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q LessonWidget.zip
+      - name: Find and unzip project
+        run: |
+          Z=$(find . -iname "LessonWidget*.zip" -not -path "./.git/*" | head -1)
+          echo "Using: $Z"
+          test -n "$Z"
+          unzip -q "$Z"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
